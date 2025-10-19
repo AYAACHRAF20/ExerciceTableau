@@ -34,17 +34,16 @@ Tableau& Tableau::operator=(const Tableau& T)
 
 Tableau Tableau::operator+(const Tableau& T) const
 {
-	if (this->taille != T.taille) {
-		cout << "not the same size" << endl;
-		return Tableau(0);
-	}
-	else {
-		Tableau res(this->taille);
-		for (int i = 0; i < res.taille; i++) {
-			res.data[i] = this->data[i] + T.data[i];
-		}
-		return res;
-	}
+	int n;
+	if (this->taille < T.taille)
+        n = this->taille;
+    else
+        n = T.taille;
+	Tableau res(n);
+	for (int i = 0; i < n; i++) {
+        res.data[i] = this->data[i] + T.data[i];
+    }
+	 return res;
 }
 
 void Tableau::remplir()
